@@ -1,0 +1,66 @@
+<div>
+  <div class="search-bar">
+    <label>
+      Search by ID:
+      <input [(ngModel)]="searchId" type="number" placeholder="Enter ID">
+      <button (click)="searchById()">Search</button>
+    </label>
+    <label>
+      Search by Name:
+      <input [(ngModel)]="searchName" type="text" placeholder="Enter Name" />
+      <button (click)="searchByName()">Search</button>
+    </label>
+    <button (click)="resetSearch()">Reset</button>
+  </div>
+  <h2>Item List</h2>
+  <div class="view">
+    <button (click)="loadItems()">View Item</button>
+  </div>
+  <table cellpadding="8" cellspacing="0">
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>Name</th>
+        <th>Description</th>
+        <th>Action</th>
+      </tr>
+    </thead>
+    <tbody>
+      @for (item of items; track item.id) {
+        <tr>
+          <td>{{ item.id }}</td>
+          <td>
+            @if (editId !== item.id) {
+              <span>{{ item.name }}</span>
+            } @else {
+              <input [(ngModel)]="editItem.name" />
+            }
+          </td>
+          <td>
+            @if (editId !== item.id) {
+              <span>{{ item.description }}</span>
+            } @else {
+              <input [(ngModel)]="editItem.description" />
+            }
+          </td>
+          <td>
+            @if (editId !== item.id) {
+              <button (click)="startEdit(item)">Edit</button>
+            } @else {
+              <button (click)="saveEdit()">Save</button>
+              <button (click)="cancelEdit()">Cancel</button>
+            }
+            <button (click)="deleteItem(item.id)">Delete</button>
+          </td>
+        </tr>
+      }
+    </tbody>
+  </table>
+
+  <div class="input-sec">
+    <h3>Add New Item</h3>
+    <input [(ngModel)]="newItem.name" placeholder="Item Name" />
+    <input [(ngModel)]="newItem.description" placeholder="Item Description" />
+    <button (click)="addItem()">Add Item</button>
+  </div>
+</div>
